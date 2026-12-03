@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="bgAI" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#0f2347"/>
+      <stop offset="52%" stop-color="#060c20"/>
+      <stop offset="100%" stop-color="#020510"/>
+    </radialGradient>
+    <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="78%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#020510" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aiBeam" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="aiGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgAI)"/>
+
+  <!-- Perspective Museum Ceiling Ribbing -->
+  <path d="M80 900 L340 110 M1520 900 L1260 110 M240 900 L440 160 M1360 900 L1160 160" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="1.5"/>
+  <polygon points="560,785 1040,785 1190,190 410,190" fill="url(#aiBeam)"/>
+
+  <!-- Neural Core Halo -->
+  <circle cx="800" cy="400" r="290" fill="url(#coreHalo)"/>
+
+  <!-- Outer Quantum Rings -->
+  <g stroke="#22d3ee" fill="none" filter="url(#aiGlow)">
+    <circle cx="800" cy="400" r="215" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="14 10"/>
+    <circle cx="800" cy="400" r="175" stroke="#a855f7" stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="6 8"/>
+    <ellipse cx="800" cy="400" rx="250" ry="78" transform="rotate(24 800 400)" stroke-opacity="0.45" stroke-width="1.5"/>
+    <ellipse cx="800" cy="400" rx="250" ry="78" transform="rotate(-24 800 400)" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  </g>
+
+  <!-- Neural Lattice Connections -->
+  <g stroke="#67e8f9" stroke-opacity="0.7" stroke-width="1.6" filter="url(#aiGlow)">
+    <line x1="800" y1="400" x2="680" y2="300"/>
+    <line x1="800" y1="400" x2="920" y2="300"/>
+    <line x1="800" y1="400" x2="645" y2="415"/>
+    <line x1="800" y1="400" x2="955" y2="415"/>
+    <line x1="800" y1="400" x2="710" y2="515"/>
+    <line x1="800" y1="400" x2="890" y2="515"/>
+    <line x1="680" y1="300" x2="920" y2="300"/>
+    <line x1="680" y1="300" x2="645" y2="415"/>
+    <line x1="920" y1="300" x2="955" y2="415"/>
+    <line x1="645" y1="415" x2="710" y2="515"/>
+    <line x1="955" y1="415" x2="890" y2="515"/>
+    <line x1="710" y1="515" x2="890" y2="515"/>
+    <line x1="680" y1="300" x2="890" y2="515" stroke="#c084fc" stroke-opacity="0.5"/>
+    <line x1="920" y1="300" x2="710" y2="515" stroke="#c084fc" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- Neural Synapses / Nodes -->
+  <g filter="url(#aiGlow)">
+    <circle cx="800" cy="400" r="24" fill="#e0f2fe" stroke="#22d3ee" stroke-width="4"/>
+    <circle cx="680" cy="300" r="10" fill="#22d3ee"/>
+    <circle cx="920" cy="300" r="10" fill="#a855f7"/>
+    <circle cx="645" cy="415" r="10" fill="#38bdf8"/>
+    <circle cx="955" cy="415" r="10" fill="#818cf8"/>
+    <circle cx="710" cy="515" r="10" fill="#c084fc"/>
+    <circle cx="890" cy="515" r="10" fill="#22d3ee"/>
+    <circle cx="800" cy="235" r="8" fill="#67e8f9"/>
+    <circle cx="800" cy="565" r="8" fill="#a855f7"/>
+  </g>
+
+  <!-- Obsidian Museum Pedestal -->
+  <ellipse cx="800" cy="785" rx="270" ry="34" fill="#07112b" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="2"/>
+  <ellipse cx="800" cy="780" rx="205" ry="20" fill="#22d3ee" fill-opacity="0.16" stroke="#67e8f9" stroke-opacity="0.75" stroke-width="1.5"/>
+  <path d="M530 785 L560 885 L1040 885 L1070 785" fill="#040814" stroke="#1e40af" stroke-opacity="0.55" stroke-width="1.5"/>
+</svg>

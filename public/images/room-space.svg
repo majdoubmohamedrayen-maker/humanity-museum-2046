@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="bgSpace" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#111d4a"/>
+      <stop offset="48%" stop-color="#060c22"/>
+      <stop offset="100%" stop-color="#020510"/>
+    </radialGradient>
+    <radialGradient id="marsGlow" cx="38%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#6366f1" stop-opacity="0.72"/>
+      <stop offset="78%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#020510" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planetCore" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.9"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pedestal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050b1a"/>
+      <stop offset="50%" stop-color="#11224a"/>
+      <stop offset="100%" stop-color="#050b1a"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Museum Hall Background -->
+  <rect width="1600" height="900" fill="url(#bgSpace)"/>
+
+  <!-- Architectural Glass Arches -->
+  <path d="M120 900 C120 260, 420 70, 800 70 C1180 70, 1480 260, 1480 900" stroke="#22d3ee" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M240 900 C240 320, 480 140, 800 140 C1120 140, 1360 320, 1360 900" stroke="#818cf8" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Starfield -->
+  <g fill="#e0f2fe" opacity="0.75">
+    <circle cx="190" cy="140" r="1.8"/><circle cx="310" cy="95" r="1.2"/><circle cx="460" cy="210" r="2"/>
+    <circle cx="620" cy="120" r="1.4"/><circle cx="980" cy="110" r="1.6"/><circle cx="1140" cy="180" r="2.2"/>
+    <circle cx="1320" cy="135" r="1.5"/><circle cx="1430" cy="260" r="1.8"/><circle cx="220" cy="340" r="1.5"/>
+    <circle cx="1390" cy="410" r="1.3"/><circle cx="520" cy="320" r="1.2"/><circle cx="1090" cy="330" r="1.7"/>
+  </g>
+
+  <!-- Projection Beam from Museum Pedestal -->
+  <polygon points="560,790 1040,790 1280,140 320,140" fill="url(#beam)"/>
+
+  <!-- Ambient Nebula Halo -->
+  <circle cx="800" cy="410" r="320" fill="url(#marsGlow)" opacity="0.48"/>
+
+  <!-- Outer Orbital Habitat Ring -->
+  <g transform="translate(800,410) rotate(-18)" filter="url(#glow)">
+    <ellipse cx="0" cy="0" rx="340" ry="96" stroke="#22d3ee" stroke-width="2.5" stroke-opacity="0.8"/>
+    <ellipse cx="0" cy="0" rx="315" ry="82" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="10 8" stroke-opacity="0.7"/>
+    <!-- Station Nodes -->
+    <circle cx="-340" cy="0" r="7" fill="#22d3ee"/>
+    <circle cx="340" cy="0" r="7" fill="#a855f7"/>
+    <rect x="-18" y="-102" width="36" height="12" rx="4" fill="#38bdf8"/>
+    <rect x="-18" y="90" width="36" height="12" rx="4" fill="#818cf8"/>
+  </g>
+
+  <!-- Central Holographic Planet (Mars Terraforming Sphere) -->
+  <circle cx="800" cy="410" r="155" fill="url(#planetCore)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" filter="url(#glow)"/>
+  <!-- Latitude / Longitude Hologram Grid -->
+  <ellipse cx="800" cy="410" rx="155" ry="44" stroke="#67e8f9" stroke-opacity="0.45" stroke-width="1.2"/>
+  <ellipse cx="800" cy="410" rx="135" ry="96" stroke="#67e8f9" stroke-opacity="0.3" stroke-width="1"/>
+  <ellipse cx="800" cy="410" rx="68" ry="155" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- Bio-Dome Cluster on Sphere Horizon -->
+  <g filter="url(#glow)">
+    <path d="M745 360 A28 28 0 0 1 801 360 Z" fill="#22d3ee" fill-opacity="0.35" stroke="#67e8f9" stroke-width="1.8"/>
+    <path d="M792 365 A22 22 0 0 1 836 365 Z" fill="#a855f7" fill-opacity="0.35" stroke="#c084fc" stroke-width="1.8"/>
+    <path d="M830 370 A16 16 0 0 1 862 370 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#67e8f9" stroke-width="1.5"/>
+  </g>
+
+  <!-- Orbiting Deep-Space Cruiser Silhouette -->
+  <g transform="translate(1070,275) rotate(-14)" filter="url(#glow)">
+    <path d="M-40 0 L28 -10 L56 0 L28 10 Z" fill="#e0f2fe" fill-opacity="0.9"/>
+    <line x1="-58" y1="0" x2="-40" y2="0" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="12" ry="24" stroke="#38bdf8" stroke-width="1.8" fill="none"/>
+  </g>
+
+  <!-- Floating Telemetry Rings -->
+  <g stroke="#22d3ee" stroke-opacity="0.35" fill="none">
+    <circle cx="800" cy="410" r="215" stroke-dasharray="4 10" stroke-width="1.5"/>
+    <circle cx="800" cy="410" r="260" stroke-dasharray="18 14" stroke-width="1"/>
+  </g>
+
+  <!-- Museum Pedestal Base -->
+  <ellipse cx="800" cy="790" rx="280" ry="38" fill="url(#pedestal)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <ellipse cx="800" cy="785" rx="220" ry="22" fill="#06b6d4" fill-opacity="0.16" stroke="#67e8f9" stroke-opacity="0.7" stroke-width="1.5"/>
+  <path d="M520 790 L550 885 L1050 885 L1080 790" fill="#050b1c" stroke="#1e3a8a" stroke-opacity="0.6" stroke-width="1.5"/>
+</svg>
