@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Bot,
   Building2,
@@ -18,6 +18,8 @@ interface FutureGalleryProps {
   lang: Language;
   exploredIds: Set<string>;
   onInspectConcept: (id: string) => void;
+  /** Deep link (#exhibit=<id>, used by the Nova AI guide): opens this concept. */
+  requestedConcept?: { id: string } | null;
 }
 
 type DomainFilter = 'all' | FutureConcept['domain'];
@@ -33,9 +35,21 @@ export const FutureGallery: React.FC<FutureGalleryProps> = ({
   lang,
   exploredIds,
   onInspectConcept,
+  requestedConcept,
 }) => {
   const [domainFilter, setDomainFilter] = useState<DomainFilter>('all');
   const [selectedConcept, setSelectedConcept] = useState<FutureConcept | null>(null);
+
+  useEffect(() => {
+    if (!requestedConcept) return;
+    const found = FUTURE_CONCEPTS.find((c) => c.id === requestedConcept.id);
+    if (found) {
+      setDomainFilter('all');
+      setSelectedConcept(found);
+      onInspectConcept(found.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestedConcept]);
   const copy = UI_COPY[lang];
 
   const filtered =

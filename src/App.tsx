@@ -54,6 +54,8 @@ export function App() {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [eraFilter, setEraFilter] = useState<EraFilter>('all');
   const [progressOpen, setProgressOpen] = useState<boolean>(false);
+  const [requestedExhibit, setRequestedExhibit] = useState<{ id: string } | null>(null);
+  const [requestedConcept, setRequestedConcept] = useState<{ id: string } | null>(null);
 
   const totalExplorable = useMemo(() => {
     const exhibitsCount = MUSEUM_ROOMS.reduce(
@@ -129,6 +131,30 @@ export function App() {
     }
   };
 
+  // Deep links "#exhibit=<id>": the Nova AI guide (MCP server) sends visitors straight to an exhibit.
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = new URLSearchParams(window.location.hash.slice(1)).get('exhibit');
+      if (!id) return;
+      const room = MUSEUM_ROOMS.find((r) => r.exhibits.some((e) => e.id === id));
+      if (room) {
+        setActiveRoomId(room.id);
+        setRequestedExhibit({ id });
+        setTimeout(() => scrollToSection('rooms'), 50);
+      } else if (TIMELINE_MILESTONES.some((m) => m.id === id)) {
+        setSelectedTimelineId(id);
+        markExplored(id);
+        setTimeout(() => scrollToSection('timeline'), 50);
+      } else if (FUTURE_CONCEPTS.some((c) => c.id === id)) {
+        setRequestedConcept({ id });
+        setTimeout(() => scrollToSection('future-gallery'), 50);
+      }
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
+
   return (
     <div className="relative min-h-screen text-slate-100">
       <StarfieldCanvas />
@@ -192,12 +218,14 @@ export function App() {
             onSelectRoom={setActiveRoomId}
             exploredIds={exploredIds}
             onInspectExhibit={markExplored}
+            requestedExhibit={requestedExhibit}
           />
 
           <FutureGallery
             lang={lang}
             exploredIds={exploredIds}
             onInspectConcept={markExplored}
+            requestedConcept={requestedConcept}
           />
         </main>
 
