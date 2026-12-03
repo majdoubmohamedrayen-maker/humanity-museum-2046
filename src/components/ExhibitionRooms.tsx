@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Bot,
   CheckCircle2,
@@ -20,6 +20,8 @@ interface ExhibitionRoomsProps {
   onSelectRoom: (id: RoomId) => void;
   exploredIds: Set<string>;
   onInspectExhibit: (exhibitId: string) => void;
+  /** Deep link (#exhibit=<id>, used by the Nova AI guide): opens this exhibit's modal. */
+  requestedExhibit?: { id: string } | null;
 }
 
 const ROOM_ICONS: Record<RoomId, React.FC<{ className?: string }>> = {
@@ -36,8 +38,19 @@ export const ExhibitionRooms: React.FC<ExhibitionRoomsProps> = ({
   onSelectRoom,
   exploredIds,
   onInspectExhibit,
+  requestedExhibit,
 }) => {
   const [modalExhibit, setModalExhibit] = useState<ExhibitItem | null>(null);
+
+  useEffect(() => {
+    if (!requestedExhibit) return;
+    const found = MUSEUM_ROOMS.flatMap((room) => room.exhibits).find((e) => e.id === requestedExhibit.id);
+    if (found) {
+      setModalExhibit(found);
+      onInspectExhibit(found.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestedExhibit]);
   const copy = UI_COPY[lang];
 
   const activeRoom =
